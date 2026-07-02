@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Login — EmpManage</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <style>
+        /* ── Login page overrides ── */
+        body {
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 460px;
+            padding: 16px;
+            animation: slideInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .login-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid var(--border-light);
+            border-radius: 28px;
+            padding: 52px 48px 44px;
+            box-shadow: 0 24px 64px rgba(0,0,0,0.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle top-accent line */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: 28px 28px 0 0;
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .login-logo .logo-icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 12px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50%       { transform: scale(1.08); }
+        }
+
+        .login-logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .login-logo p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid var(--border-light);
+            margin: 8px 0 32px;
+        }
+
+        .input-icon-wrap {
+            position: relative;
+        }
+
+        .input-icon-wrap .icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .input-icon-wrap input {
+            padding-left: 52px;
+        }
+
+        .btn-login {
+            width: 100%;
+            margin-top: 8px;
+            font-size: 17px;
+            padding: 20px;
+            letter-spacing: 1px;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .cred-hint {
+            margin-top: 24px;
+            padding: 16px 20px;
+            background: rgba(99, 102, 241, 0.08);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 14px;
+            font-size: 13px;
+            color: #a5b4fc;
+            text-align: center;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <!-- Logo / Header -->
+        <div class="login-logo">
+            <span class="logo-icon">🚀</span>
+            <h1>EmpManage</h1>
+            <p>Employee Management System</p>
+        </div>
+        <hr class="divider"/>
+
+        <!-- Login Form -->
+        <form th:action="@{/login}" method="post">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-icon-wrap">
+                    <span class="icon">👤</span>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter your username"
+                           required
+                           autocomplete="username"/>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-icon-wrap">
+                    <span class="icon">🔒</span>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           required
+                           autocomplete="current-password"/>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-login">Sign In →</button>
+
+        </form>
+
+
+    </div>
+
+    <div class="login-footer">
+        © 2026 EmpManage &nbsp;·&nbsp; Secure Session Login
+    </div>
+</div>
+
+</body>
+</html>

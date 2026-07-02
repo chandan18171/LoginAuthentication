@@ -2,6 +2,7 @@ package com.example.employeemanagement.controller;
 
 import com.example.employeemanagement.model.Employee;
 import com.example.employeemanagement.repository.EmployeeRepository;
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -17,23 +18,37 @@ public class EmployeeController {
     @Autowired
     private EmployeeRepository employeeRepository;
 
-    @GetMapping("/")
-    public String home() {
-        return "index"; // Simple menu page
+    // ── Auth guard helper ──────────────────────────────────────────────────────
+    private boolean isNotLoggedIn(HttpSession session) {
+        return !Boolean.TRUE.equals(session.getAttribute("loggedIn"));
     }
 
+    // ── Dashboard ──────────────────────────────────────────────────────────────
+    @GetMapping("/")
+    public String home(HttpSession session, Model model) {
+        if (isNotLoggedIn(session)) return "redirect:/login";
+        model.addAttribute("loggedInUser", session.getAttribute("loggedInUser"));
+        return "index";
+    }
+
+    // ── Create Employee ────────────────────────────────────────────────────────
     @GetMapping("/create")
-    public String showCreateForm(Model model) {
+    public String showCreateForm(HttpSession session, Model model) {
+        if (isNotLoggedIn(session)) return "redirect:/login";
         model.addAttribute("employee", new Employee());
         return "create";
     }
 
     @PostMapping("/create")
-    public String createEmployee(@Valid @ModelAttribute("employee") Employee employee, BindingResult result, Model model) {
+    public String createEmployee(@Valid @ModelAttribute("employee") Employee employee,
+                                 BindingResult result,
+                                 HttpSession session,
+                                 Model model) {
+        if (isNotLoggedIn(session)) return "redirect:/login";
         if (result.hasErrors()) {
             return "create";
         }
-        
+
         // Set Salary based on Designation
         if ("PROG".equals(employee.getDesignation())) {
             employee.setSalary(25000.0);
@@ -42,27 +57,33 @@ public class EmployeeController {
         } else if ("TEST".equals(employee.getDesignation())) {
             employee.setSalary(20000.0);
         }
-        
+
         employeeRepository.save(employee);
         return "redirect:/display";
     }
 
+    // ── Display Employees ──────────────────────────────────────────────────────
     @GetMapping("/display")
-    public String displayEmployees(Model model) {
+    public String displayEmployees(HttpSession session, Model model) {
+        if (isNotLoggedIn(session)) return "redirect:/login";
         model.addAttribute("employees", employeeRepository.findAll());
         return "display";
     }
 
+    // ── Raise Salary ───────────────────────────────────────────────────────────
     @GetMapping("/raise-salary")
-    public String showRaiseSalaryForm(Model model) {
+    public String showRaiseSalaryForm(HttpSession session) {
+        if (isNotLoggedIn(session)) return "redirect:/login";
         return "raise_salary";
     }
 
     @PostMapping("/raise-salary")
-    public String raiseSalary(@RequestParam("name") String name, 
-                              @RequestParam("percentage") Integer percentage, 
+    public String raiseSalary(@RequestParam("name") String name,
+                              @RequestParam("percentage") Integer percentage,
+                              HttpSession session,
                               Model model) {
-        
+        if (isNotLoggedIn(session)) return "redirect:/login";
+
         if (percentage < 1 || percentage > 10) {
             model.addAttribute("error", "Percentage must be between 1 and 10.");
             return "raise_salary";
@@ -83,8 +104,10 @@ public class EmployeeController {
         return "raise_success";
     }
 
+    // ── Exit ───────────────────────────────────────────────────────────────────
     @GetMapping("/exit")
-    public String exitPage() {
+    public String exitPage(HttpSession session) {
+        if (isNotLoggedIn(session)) return "redirect:/login";
         return "exit";
     }
 }

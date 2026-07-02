@@ -1,4 +1,7 @@
 /Users/chandankumar/Desktop/SUMMER PEP/Microservices/EmployeeManagement/src/main/java/com/example/employeemanagement/repository/EmployeeRepository.java
 /Users/chandankumar/Desktop/SUMMER PEP/Microservices/EmployeeManagement/src/main/java/com/example/employeemanagement/model/Employee.java
+/Users/chandankumar/Desktop/SUMMER PEP/Microservices/EmployeeManagement/src/main/java/com/example/employeemanagement/exception/GlobalExceptionHandler.java
 /Users/chandankumar/Desktop/SUMMER PEP/Microservices/EmployeeManagement/src/main/java/com/example/employeemanagement/controller/EmployeeController.java
+/Users/chandankumar/Desktop/SUMMER PEP/Microservices/EmployeeManagement/src/main/java/com/example/employeemanagement/controller/AuthController.java
+/Users/chandankumar/Desktop/SUMMER PEP/Microservices/EmployeeManagement/src/main/java/com/example/employeemanagement/exception/InvalidCredentialsException.java
 /Users/chandankumar/Desktop/SUMMER PEP/Microservices/EmployeeManagement/src/main/java/com/example/employeemanagement/EmployeeManagementApplication.java

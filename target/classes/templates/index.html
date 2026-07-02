@@ -18,14 +18,18 @@
                 <li><a href="/create"><span class="emoji-icon">➕</span> Create Employee</a></li>
                 <li><a href="/display"><span class="emoji-icon">📋</span> View Employees</a></li>
                 <li><a href="/raise-salary"><span class="emoji-icon">💰</span> Raise Salary</a></li>
-                <li class="logout"><a href="/exit"><span class="emoji-icon">🚪</span> Exit</a></li>
+                <li><a href="/exit"><span class="emoji-icon">🚪</span> Exit</a></li>
+                <li class="logout"><a href="/logout"><span class="emoji-icon">🔓</span> Logout</a></li>
             </ul>
         </aside>
 
         <!-- Main Content -->
         <main class="main-content">
-            <header class="topbar">
+            <header class="topbar" style="justify-content: space-between;">
                 <h2>Employee Management System</h2>
+                <span style="color: var(--text-secondary); font-size: 14px; font-weight: 500;">
+                    👤 &nbsp;<span th:text="${loggedInUser} ?: 'admin'">admin</span>
+                </span>
             </header>
             <div class="content-wrapper">
                 
